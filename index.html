@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meena IAM Portal</title>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.card{background:#1e293b;padding:40px;border-radius:16px;text-align:center;width:90%;max-width:650px}
+button{background:#2563eb;color:white;border:0;padding:12px 28px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:20px}
+#dashboard{display:none}
+.role{background:#16a34a;padding:6px 14px;border-radius:20px;display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Meena IAM Portal</h1>
+<div id="loginBox">
+<p>Secure Identity and Access Management Portal</p>
+<button id="loginBtn">Login</button>
+</div>
+<div id="dashboard">
+<h2>Welcome</h2>
+<p id="email"></p>
+<div class="role" id="role"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0">
+<div style="background:#0f172a;padding:16px;border-radius:12px"><h3>3</h3><p>Total Users</p></div>
+<div style="background:#0f172a;padding:16px;border-radius:12px"><h3>1</h3><p>Admin</p></div>
+<div style="background:#0f172a;padding:16px;border-radius:12px"><h3>1</h3><p>HR</p></div>
+<div style="background:#0f172a;padding:16px;border-radius:12px"><h3>1</h3><p>Employee</p></div>
+</div>
+<h3>My IAM Skills</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div style="background:#0f172a;padding:14px;border-radius:12px">Auth0</div>
+<div style="background:#0f172a;padding:14px;border-radius:12px">RBAC</div>
+<div style="background:#0f172a;padding:14px;border-radius:12px">Secure Login</div>
+<div style="background:#0f172a;padding:14px;border-radius:12px">User Management</div>
+<div style="background:#0f172a;padding:14px;border-radius:12px">SSO Concepts</div>
+<div style="background:#0f172a;padding:14px;border-radius:12px">MFA Concepts</div>
+</div>
+<br><br>
+<button id="logoutBtn">Logout</button>
+</div>
+</div>
+<script>
+let auth0Client;
+async function init(){
+auth0Client=await auth0.createAuth0Client({
+domain:"dev-7f6a81bk1cwhg8mr.us.auth0.com",
+clientId:"FuEMAiME0hmrr4iLxclX6BSTN6L93mzz",
+authorizationParams:{redirect_uri:window.location.origin}
+});
+if(window.location.search.includes("code=")){
+await auth0Client.handleRedirectCallback();
+window.history.replaceState({},document.title,"/");
+}
+const isAuth=await auth0Client.isAuthenticated();
+if(isAuth){
+const user=await auth0Client.getUser();
+document.getElementById("loginBox").style.display="none";
+document.getElementById("dashboard").style.display="block";
+document.getElementById("email").textContent=user.email;
+const roles=user["https://meena-iam-portal/roles"]||[];
+document.getElementById("role").textContent=roles.length?roles.join(", "):"No Role Assigned";
+}
+}
+document.getElementById("loginBtn").onclick=()=>auth0Client.loginWithRedirect();
+document.getElementById("logoutBtn").onclick=()=>auth0Client.logout({logoutParams:{returnTo:window.location.origin}});
+init();
+</script>
+</body>
+</html>
