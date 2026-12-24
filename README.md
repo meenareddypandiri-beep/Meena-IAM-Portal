@@ -1,21 +1,16 @@
 # Meena IAM Portal
 
-A secure Identity and Access Management (IAM) portal built for learning and portfolio purposes.
+A small IAM portal I built to practice secure login and role-based access.
 
-## Features
-- Secure Login and Logout with Auth0
+## What I worked on
+- Auth0 login and logout
 - Role-Based Access Control (RBAC)
-- Admin, HR and Employee roles
-- User Management concepts
-- Responsive dashboard
+- Separate access for Admin, HR and Employee roles
+- User management concepts
 
-## Technologies
-- HTML, CSS, JavaScript
-- Auth0
-- Netlify
+## Technologies used
+- Auth0 and Netlify
+- HTML, CSS and JavaScript for the frontend, built with assistance
 
 ## Live Demo
 https://meena-iam-portal.netlify.app
-
-## Skills Demonstrated
-Auth0, RBAC, Secure Authentication, User Management, SSO and MFA concepts
